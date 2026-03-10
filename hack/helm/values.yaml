@@ -1,0 +1,25 @@
+replicaCount: 1
+
+image:
+  repository: student-service
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8081
+
+ingress:
+  enabled: true
+  className: traefik
+  host: student.local
+
+resources: {}
+
+env:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_USER: student
+  DB_PASSWORD: student123
+  DB_NAME: studentdb
+

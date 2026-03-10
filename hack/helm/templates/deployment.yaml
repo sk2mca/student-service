@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "student-service.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "student-service.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "student-service.name" . }}
+    spec:
+      serviceAccountName: student-sa
+      containers:
+        - name: student-service
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8081
+          env:
+            - name: VAULT_URL
+              value: "http://vault:8200"
+            - name: VAULT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: vault-credentials
+                  key: token
+            - name: POSTGRES_SECRET_PATH
+              value: "secret/data/service/db_config"
+            - name: MINIO_SECRET_PATH
+              value: "secret/data/service/minio_config"
