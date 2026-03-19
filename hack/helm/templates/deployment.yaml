@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: {{ include "student-service.fullname" . }}
 spec:
+  revisionHistoryLimit: 2
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
